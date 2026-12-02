@@ -4,6 +4,17 @@
 <meta charset="UTF-8">
 <title>핏가이드</title>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- 링크 공유 미리보기 · 아이콘 -->
+<meta name="description" content="국민체력100 측정 결과를 8주 맞춤 운동 처방 → 매일 체크인 → 재측정 예상으로 이어주는 체력 관리 서비스">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="핏가이드">
+<meta property="og:title" content="핏가이드 · 처방받은 체력, 스마트하게 증명하세요">
+<meta property="og:description" content="국민체력100 측정 결과를 8주 맞춤 운동 처방 → 매일 체크인 → 재측정 예상으로 이어주는 체력 관리 서비스">
+<meta property="og:url" content="https://fitguide-kspo.github.io/">
+<meta property="og:image" content="https://fitguide-kspo.github.io/docs/screenshots/03-home.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#1657D6">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%231657D6'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800;900&display=swap" rel="stylesheet">
 <style>
@@ -81,7 +92,7 @@
   .kakao-bubble { width: 17px; height: 15px; background: #191919; border-radius: 8px 8px 8px 2px; display: inline-block; flex-shrink: 0; }
 
   .tabbar { height: 64px; display: flex; align-items: center; justify-space-around; border-top: 1px solid var(--line); background: var(--bg); padding-bottom: 6px; }
-  .tabbar .tab { display: flex; flex-direction: column; align-items: center; gap: 4px; color: var(--ink-faint); font-size: 10px; font-weight: 700; cursor: pointer; flex: 1; }
+  .tabbar .tab { display: flex; flex-direction: column; align-items: center; gap: 4px; color: var(--ink-faint); font-size: 11px; font-weight: 700; cursor: pointer; flex: 1; }
   .tabbar .tab.active { color: var(--primary); }
   .tabbar svg { width: 22px; height: 22px; stroke: currentColor; fill: none; stroke-width: 2; }
   .tab-pane { display: none; }
@@ -172,6 +183,7 @@
   .day-detail-card { background: var(--surface); border: 1.5px solid var(--primary-soft); border-radius: 14px; padding: 14px; margin-top: 12px; display: none; animation: fadeIn 0.2s ease; }
   .day-detail-card .dd-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; font-weight: 800; font-size: 13px; }
   .day-detail-card .dd-item { font-size: 12px; color: var(--ink-soft); margin-bottom: 4px; display: flex; gap: 6px; }
+  .day-detail-card .dd-item > span:first-child { white-space: nowrap; flex-shrink: 0; }   /* '수행 활동:' 라벨 줄바꿈 방지 */
 
   .bar-pair { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
   .bar-track { flex: 1; height: 12px; background: var(--surface-2); border-radius: 6px; overflow: hidden; }
@@ -187,14 +199,14 @@
   .rpe-chart { position: relative; z-index: 2; display: flex; align-items: flex-end; justify-content: space-between; height: 100%; padding: 0 10px; }
   .rpe-col { display: flex; flex-direction: column; align-items: center; gap: 4px; flex: 1; }
   .rpe-bar { width: 14px; background: var(--primary); border-radius: 4px 4px 0 0; transition: height 0.8s cubic-bezier(0.2, 0.8, 0.2, 1); }
-  .rpe-lbl { font-size: 10px; color: var(--ink-faint); font-weight: 700; }
+  .rpe-lbl { font-size: 11px; color: var(--ink-faint); font-weight: 700; }
 
   /* 스탬프 캘린더 모달 */
   .cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; text-align: center; margin-top: 10px; }
   .cal-head { font-size: 11px; font-weight: 800; color: var(--ink-faint); padding-bottom: 4px; }
   .cal-day { height: 38px; border-radius: 8px; background: var(--surface); display: flex; flex-direction: column; align-items: center; justify-content: center; font-size: 11px; font-weight: 700; color: var(--ink-soft); position: relative; }
   .cal-day.done { background: var(--primary-soft); color: var(--primary); font-weight: 800; }
-  .cal-stamp { font-size: 10px; }
+  .cal-stamp { font-size: 11px; }
 
   /* 레이더 차트 전용 스타일 */
   .radar-container { width: 100%; display: flex; justify-content: center; align-items: center; margin: 10px 0 4px; position: relative; }
@@ -317,7 +329,7 @@
       <span class="kakao-bubble"></span> 카카오톡으로 3초 로그인
     </button>
 
-    <div class="login-note" style="margin-top:14px; font-size:10.5px; line-height:1.4;">
+    <div class="login-note" style="margin-top:14px; font-size:11px; line-height:1.4;">
       * 본 앱은 국민체력100 API 연동을 가정한 목업으로, 자유롭게 체험 가능합니다.
     </div>
   </div>
@@ -332,22 +344,22 @@
       <div class="persona-select-card" onclick="selectPersonaAndLogin(0)">
           <div style="font-size:14px; font-weight:800; color:var(--primary);">1. 김다짐 (성인 여 35세 / 종합 3등급)</div>
           <div style="font-size:12px; color:var(--ink-soft); margin-top:2px;">• 취약 요소: <b>유연성</b> · 단일 약점형</div>
-          <div style="font-size:9.5px; color:var(--ink-faint); margin-top:3px; font-family:ui-monospace,monospace;">dajim1004@gmail.com</div>
+          <div style="font-size:11px; color:var(--ink-faint); margin-top:3px; font-family:ui-monospace,monospace;">dajim1004@gmail.com</div>
         </div>
         <div class="persona-select-card" onclick="selectPersonaAndLogin(1)">
           <div style="font-size:14px; font-weight:800; color:var(--primary);">2. 박건강 (성인 남 53세 / 종합 5등급)</div>
           <div style="font-size:12px; color:var(--ink-soft); margin-top:2px;">• 취약 요소: <b>근력·심폐지구력</b> · 중년 대사증후군형</div>
-          <div style="font-size:9.5px; color:var(--ink-faint); margin-top:3px; font-family:ui-monospace,monospace;">health_park79@gmail.com</div>
+          <div style="font-size:11px; color:var(--ink-faint); margin-top:3px; font-family:ui-monospace,monospace;">health_park79@gmail.com</div>
         </div>
         <div class="persona-select-card" onclick="selectPersonaAndLogin(2)">
           <div style="font-size:14px; font-weight:800; color:var(--primary);">3. 이다정 (어르신 여 67세 / 종합 6등급)</div>
           <div style="font-size:12px; color:var(--ink-soft); margin-top:2px;">• 취약 요소: <b>전반적 체력</b> · 낙상 위험군</div>
-          <div style="font-size:9.5px; color:var(--ink-faint); margin-top:3px; font-family:ui-monospace,monospace;">dajeong_e@gmail.com</div>
+          <div style="font-size:11px; color:var(--ink-faint); margin-top:3px; font-family:ui-monospace,monospace;">dajeong_e@gmail.com</div>
         </div>
         <div class="persona-select-card" onclick="selectPersonaAndLogin(3)">
           <div style="font-size:14px; font-weight:800; color:var(--primary);">4. 최민첩 (청소년 남 17세 / 종합 2등급)</div>
           <div style="font-size:12px; color:var(--ink-soft); margin-top:2px;">• 취약 요소: <b>민첩성</b> · 고성취 단일 약점형</div>
-          <div style="font-size:9.5px; color:var(--ink-faint); margin-top:3px; font-family:ui-monospace,monospace;">min_choi07@gmail.com</div>
+          <div style="font-size:11px; color:var(--ink-faint); margin-top:3px; font-family:ui-monospace,monospace;">min_choi07@gmail.com</div>
         </div>
         <button class="cancel-btn" onclick="closeModals()">닫기</button>
     </div>
@@ -387,7 +399,7 @@
       <div class="card">
         <div style="font-size:11px; color:var(--ink-soft); font-weight:700; margin-bottom:12px;">측정일 2026.08.19 · 마포 체력인증센터</div>
         <div style="display:flex; align-items:center; gap:14px; margin-bottom:16px; padding-bottom:14px; border-bottom:1px solid var(--line);">
-          <div style="width:48px; height:48px; border-radius:50%; background:var(--surface-2); display:flex; align-items:center; justify-content:center; font-size:17px; font-weight:900; color:var(--primary); flex-shrink:0;"><span id="ui-user-grade-num">3</span><span style="font-size:10px;">급</span></div>
+          <div style="width:48px; height:48px; border-radius:50%; background:var(--surface-2); display:flex; align-items:center; justify-content:center; font-size:17px; font-weight:900; color:var(--primary); flex-shrink:0;"><span id="ui-user-grade-num">3</span><span style="font-size:11px;">급</span></div>
           <div>
             <div style="font-weight:800; font-size:14.5px;">종합 <span id="ui-user-grade-txt">3급</span>이에요</div>
             <div style="font-size:11.5px; color:var(--ink-soft);">2등급까지 핏가이드와 함께 가봐요</div>
@@ -407,19 +419,19 @@
 
       <div id="kspo-routine-options">
         <div class="rx-card selected" onclick="selectOnboardOption(0, this)">
-          <div class="rx-head"><span>옵션 A · 정석 스트레칭 루틴</span><span class="rx-tag" style="font-size:10px; font-weight:800; color:var(--primary); background:#fff; padding:2px 7px; border-radius:6px; border:1px solid var(--primary-soft);">추천</span></div>
+          <div class="rx-head"><span>옵션 A · 정석 스트레칭 루틴</span><span class="rx-tag" style="font-size:11px; font-weight:800; color:var(--primary); background:#fff; padding:2px 7px; border-radius:6px; border:1px solid var(--primary-soft);">추천</span></div>
           <div class="rx-item"><span class="rx-static-dot"></span><div class="rx-name">그립 강화 운동</div><div style="font-size:11.5px; font-weight:700;">3세트 × 15회</div></div>
           <div class="rx-item"><span class="rx-static-dot"></span><div class="rx-name">햄스트링 스트레칭</div><div style="font-size:11.5px; font-weight:700;">3세트 × 30초</div></div>
           <div class="rx-item"><span class="rx-static-dot"></span><div class="rx-name">흉추 회전 스트레칭</div><div style="font-size:11.5px; font-weight:700;">3세트 × 30초</div></div>
         </div>
         <div class="rx-card" onclick="selectOnboardOption(1, this)">
-          <div class="rx-head"><span>옵션 B · 하체 및 가동성 집중</span><span class="rx-tag" style="font-size:10px; font-weight:800; color:var(--ink-soft); background:#fff; padding:2px 7px; border-radius:6px; border:1px solid var(--line);">하체</span></div>
+          <div class="rx-head"><span>옵션 B · 하체 및 가동성 집중</span><span class="rx-tag" style="font-size:11px; font-weight:800; color:var(--ink-soft); background:#fff; padding:2px 7px; border-radius:6px; border:1px solid var(--line);">하체</span></div>
           <div class="rx-item"><span class="rx-static-dot"></span><div class="rx-name">종아리 스트레칭</div><div style="font-size:11.5px; font-weight:700;">3세트 × 30초</div></div>
           <div class="rx-item"><span class="rx-static-dot"></span><div class="rx-name">고관절 가동성 운동</div><div style="font-size:11.5px; font-weight:700;">3세트 × 12회</div></div>
           <div class="rx-item"><span class="rx-static-dot"></span><div class="rx-name">폼롤러 등 마사지</div><div style="font-size:11.5px; font-weight:700;">2세트 × 1분</div></div>
         </div>
         <div class="rx-card" onclick="selectOnboardOption(2, this)">
-          <div class="rx-head"><span>옵션 C · 전신 이완 코스</span><span class="rx-tag" style="font-size:10px; font-weight:800; color:var(--ink-soft); background:#fff; padding:2px 7px; border-radius:6px; border:1px solid var(--line);">전신</span></div>
+          <div class="rx-head"><span>옵션 C · 전신 이완 코스</span><span class="rx-tag" style="font-size:11px; font-weight:800; color:var(--ink-soft); background:#fff; padding:2px 7px; border-radius:6px; border:1px solid var(--line);">전신</span></div>
           <div class="rx-item"><span class="rx-static-dot"></span><div class="rx-name">고양이 자세 스트레칭</div><div style="font-size:11.5px; font-weight:700;">3세트 × 40초</div></div>
           <div class="rx-item"><span class="rx-static-dot"></span><div class="rx-name">장요근 이완 운동</div><div style="font-size:11.5px; font-weight:700;">3세트 × 30초</div></div>
           <div class="rx-item"><span class="rx-static-dot"></span><div class="rx-name">어깨 가동성 스트레칭</div><div style="font-size:11.5px; font-weight:700;">3세트 × 15회</div></div>
@@ -450,7 +462,7 @@
       <div id="tab-home" class="tab-pane active">
         <div style="display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:4px;">
           <div><div class="title" style="margin:0;">안녕하세요, <span id="ui-user-name">김다짐</span>님</div><div class="subtitle" style="margin-bottom:10px;">오늘도 잊지 않고 찾아오셨네요!</div></div>
-          <div class="streak-badge" id="ui-streak-badge">🔥 0일째 연속</div>
+          <div class="streak-badge" id="ui-streak-badge">🔥 오늘 첫 기록 도전</div>
         </div>
 
         <div class="kspo-tip-card"><span class="tip-icon">💡</span><div class="tip-text"><b>오늘의 KSPO 처방 팁:</b> 호흡을 참지 않고 천천히 내쉬며 운동을 수행하면 자극 효과가 15% 더 향상돼요!</div></div>
@@ -478,6 +490,7 @@
             <span>이번 주 목표</span><span id="ui-goal-status">0 / 3회</span>
           </div>
           <div class="bucket-nodes" id="ui-bucket-nodes"></div>
+          <div id="ui-bucket-empty-hint" style="font-size:11px; color:var(--ink-soft); font-weight:700; margin-top:8px; text-align:center;">오늘 첫 체크인을 하면 여기 ✓가 채워져요</div>
         </div>
 
         <div class="rx-card">
@@ -490,7 +503,7 @@
           </div>
           
           <div id="rx-routine-list"></div>
-          <div style="font-size:10.5px; color:var(--ink-faint); margin-top:8px; text-align:center;">▶ 버튼을 누르면 국민체력100 공식 가이드 영상이 바로 재생돼요</div>
+          <div style="font-size:11px; color:var(--ink-faint); margin-top:8px; text-align:center;">▶ 버튼을 누르면 국민체력100 공식 가이드 영상이 바로 재생돼요</div>
         </div>
 
         <div class="big-toggle" id="btn-toggle" onclick="openModal('modal-type')">
@@ -557,7 +570,7 @@
           <div style="font-size:12px; margin-bottom:4px; display:flex; justify-content:space-between;"><span>💪 근력 / 근지구력</span><b class="dark-text-fix" id="fidelity-txt-grip">0%</b></div>
           <div class="bar-pair"><div class="bar-track"><div class="bar-fill" id="bar-fidelity-grip" style="width:0%;"></div></div></div>
 
-          <div style="font-size:12px; margin-bottom:4px; display:flex; justify-content:space-between;"><span>🧘 유연성 <span style="font-size:10px; color:var(--primary); font-weight:800;">(Target)</span></span><b style="color:var(--primary);" id="fidelity-txt-flex">0% 🎯</b></div>
+          <div style="font-size:12px; margin-bottom:4px; display:flex; justify-content:space-between;"><span>🧘 유연성 <span style="font-size:11px; color:var(--primary); font-weight:800;">(Target)</span></span><b style="color:var(--primary);" id="fidelity-txt-flex">0% 🎯</b></div>
           <div class="bar-pair"><div class="bar-track"><div class="bar-fill" id="bar-fidelity-flex" style="width:0%;"></div></div></div>
 
           <div style="font-size:12px; margin-bottom:4px; display:flex; justify-content:space-between;"><span>🏃 심폐지구력</span><b class="dark-text-fix" id="fidelity-txt-cardio">0%</b></div>
@@ -593,6 +606,7 @@
               <div class="rpe-col"><div id="rpe-bar-sun" class="rpe-bar" style="height:0px;"></div><span class="rpe-lbl" id="rpe-lbl-sun">일(-)</span></div>
             </div>
           </div>
+          <div id="ui-rpe-empty-hint" style="font-size:11px; color:var(--ink-soft); font-weight:700; margin-top:8px; text-align:center;">체크인할 때 운동 강도를 남기면 요일별 막대가 채워져요</div>
         </div>
 
         <div class="section-head">
@@ -623,7 +637,7 @@
           </div>
 
           <div style="display:flex; align-items:center; gap:14px; background:var(--surface); border-radius:14px; padding:16px;">
-            <div style="width:48px; height:48px; border-radius:50%; background:var(--surface-2); display:flex; align-items:center; justify-content:center; font-size:18px; font-weight:900; color:var(--primary); flex-shrink:0;"><span id="ui-report-grade-num">3</span><span style="font-size:10px;">급</span></div>
+            <div style="width:48px; height:48px; border-radius:50%; background:var(--surface-2); display:flex; align-items:center; justify-content:center; font-size:18px; font-weight:900; color:var(--primary); flex-shrink:0;"><span id="ui-report-grade-num">3</span><span style="font-size:11px;">급</span></div>
             <div>
               <div style="font-weight:800; font-size:15px; margin-bottom:2px;">종합 <span id="ui-report-grade-txt">3등급</span></div>
               <div style="font-size:12px; color:var(--ink-soft);">2026.08.19 측정 · 마포 체력인증센터</div>
@@ -634,7 +648,7 @@
         <div class="card" style="position:relative; overflow:hidden;">
           <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
             <div style="font-size:11px; font-weight:800; color:var(--primary); letter-spacing:0.02em;">2차 재측정 예상 분석</div>
-            <span class="prob-badge" onclick="openModal('modal-prob-reason')" style="font-size:10.5px; font-weight:800; color:#059669; background:#D1FAE5; padding:4px 9px; border-radius:12px; cursor:pointer;">달성 확률 <span id="cnt-prob">60</span>% ⓘ</span>
+            <span class="prob-badge" onclick="openModal('modal-prob-reason')" style="font-size:11px; font-weight:800; color:#059669; background:#D1FAE5; padding:4px 9px; border-radius:12px; cursor:pointer;">달성 확률 <span id="cnt-prob">60</span>% ⓘ</span>
           </div>
 
           <div style="display:flex; align-items:center; justify-content:space-around; background:var(--surface); border-radius:14px; padding:16px 10px; margin-bottom:12px;">
@@ -701,8 +715,8 @@
         <div class="card" id="sim-4week-card" style="padding:14px 16px; border:1.5px solid var(--primary); background:var(--surface);">
           <div style="display:flex; justify-content:space-between; align-items:center;" onclick="toggle4WeekSimulation()">
             <div>
-              <div style="font-size:14px; font-weight:800; color:var(--primary-dark);">🧪 4주 차 완주 시뮬레이션</div>
-              <div style="font-size:11px; color:var(--ink-soft); margin-top:2px;">켜시면 4주 완주 데이터(D-28)로 즉시 전환됩니다</div>
+              <div style="font-size:14px; font-weight:800; color:var(--primary-dark);">🧪 8주 중 4주 차 미리보기</div>
+              <div style="font-size:11px; color:var(--ink-soft); margin-top:2px;">켜시면 8주 프로그램의 4주 차 시점(D-28) 데이터로 즉시 전환됩니다</div>
             </div>
             <div class="toggle-switch" id="sim-4week-toggle"><div class="knob"></div></div>
           </div>
@@ -714,7 +728,7 @@
             <span class="st-arrow">›</span>
           </div>
           <div class="setting-row" onclick="openGoalModal()">
-            <div><div class="st-name">이번 주 목표 횟수 변경 <span style="font-size:10px; font-weight:800; color:var(--primary); background:var(--primary-soft); padding:2px 6px; border-radius:6px; margin-left:4px;">주 1회 한정</span></div><div class="st-val" id="ui-setting-goal">현재: 주 3회</div></div>
+            <div><div class="st-name">이번 주 목표 횟수 변경 <span style="font-size:11px; font-weight:800; color:var(--primary); background:var(--primary-soft); padding:2px 6px; border-radius:6px; margin-left:4px;">주 1회 한정</span></div><div class="st-val" id="ui-setting-goal">현재: 주 3회</div></div>
             <span class="st-arrow">›</span>
           </div>
           <div class="setting-row" onclick="openModal('modal-set-center')">
@@ -758,7 +772,7 @@
       </div>
 
       <div style="display:flex; align-items:center; gap:14px; margin-bottom:18px; padding-bottom:16px; border-bottom:1px solid var(--line);">
-        <div style="width:52px; height:52px; border-radius:50%; background:var(--surface-2); display:flex; align-items:center; justify-content:center; font-size:18px; font-weight:900; color:var(--primary); flex-shrink:0;"><span id="ui-modal-grade-num">3</span><span style="font-size:10px;">급</span></div>
+        <div style="width:52px; height:52px; border-radius:50%; background:var(--surface-2); display:flex; align-items:center; justify-content:center; font-size:18px; font-weight:900; color:var(--primary); flex-shrink:0;"><span id="ui-modal-grade-num">3</span><span style="font-size:11px;">급</span></div>
         <div>
           <div style="font-weight:800; font-size:15px;">종합 <span id="ui-modal-grade-txt">3등급</span>이에요</div>
           <div style="font-size:12px; color:var(--ink-soft);">2등급까지 핏가이드와 함께 가봐요</div>
@@ -777,10 +791,10 @@
           <line id="svg-line-grip" class="motion-line" x1="165" y1="88" x2="165" y2="88" stroke="var(--primary)" stroke-width="2"/>
           <circle id="svg-circle-grip" class="motion-line" cx="165" cy="33" r="0" fill="var(--primary)"/>
           <rect x="149" y="11" width="32" height="16" rx="4" fill="var(--primary)"/>
-          <text x="165" y="23" text-anchor="middle" font-size="9.5" font-weight="800" fill="#fff">41%</text>
-          <text x="2" y="100" font-size="9" style="fill:var(--ink-faint)">하위</text>
-          <text x="258" y="100" text-anchor="end" font-size="9" style="fill:var(--ink-faint)">상위</text>
-          <text x="140" y="108" text-anchor="middle" font-size="9" style="fill:var(--ink-soft)" font-weight="700">또래 평균</text>
+          <text x="165" y="23" text-anchor="middle" font-size="11" font-weight="800" fill="#fff">41%</text>
+          <text x="2" y="100" font-size="11" style="fill:var(--ink-faint)">하위</text>
+          <text x="258" y="100" text-anchor="end" font-size="11" style="fill:var(--ink-faint)">상위</text>
+          <text x="140" y="108" text-anchor="middle" font-size="11" style="fill:var(--ink-soft)" font-weight="700">또래 평균</text>
         </svg>
         <div style="font-size:11px; color:var(--ink-soft); text-align:center;">또래 대비 <b style="color:var(--primary);">상위 41%</b>예요</div>
       </div>
@@ -797,10 +811,10 @@
           <line id="svg-line-flex" class="motion-line" x1="172" y1="88" x2="172" y2="88" stroke="var(--primary)" stroke-width="2"/>
           <circle id="svg-circle-flex" class="motion-line" cx="172" cy="38" r="0" fill="var(--primary)"/>
           <rect x="156" y="16" width="32" height="16" rx="4" fill="var(--primary)"/>
-          <text x="172" y="28" text-anchor="middle" font-size="9.5" font-weight="800" fill="#fff">37%</text>
-          <text x="2" y="100" font-size="9" style="fill:var(--ink-faint)">하위</text>
-          <text x="258" y="100" text-anchor="end" font-size="9" style="fill:var(--ink-faint)">상위</text>
-          <text x="140" y="108" text-anchor="middle" font-size="9" style="fill:var(--ink-soft)" font-weight="700">또래 평균</text>
+          <text x="172" y="28" text-anchor="middle" font-size="11" font-weight="800" fill="#fff">37%</text>
+          <text x="2" y="100" font-size="11" style="fill:var(--ink-faint)">하위</text>
+          <text x="258" y="100" text-anchor="end" font-size="11" style="fill:var(--ink-faint)">상위</text>
+          <text x="140" y="108" text-anchor="middle" font-size="11" style="fill:var(--ink-soft)" font-weight="700">또래 평균</text>
         </svg>
         <div style="font-size:11px; color:var(--ink-soft); text-align:center;">또래 대비 <b style="color:var(--primary);">상위 37%</b>예요</div>
       </div>
@@ -817,10 +831,10 @@
           <line id="svg-line-cardio" class="motion-line" x1="120" y1="88" x2="120" y2="88" stroke="var(--primary)" stroke-width="2"/>
           <circle id="svg-circle-cardio" class="motion-line" cx="120" cy="29" r="0" fill="var(--primary)"/>
           <rect x="104" y="7" width="32" height="16" rx="4" fill="var(--primary)"/>
-          <text x="120" y="19" text-anchor="middle" font-size="9.5" font-weight="800" fill="#fff">30%</text>
-          <text x="2" y="100" font-size="9" style="fill:var(--ink-faint)">하위</text>
-          <text x="258" y="100" text-anchor="end" font-size="9" style="fill:var(--ink-faint)">상위</text>
-          <text x="140" y="108" text-anchor="middle" font-size="9" style="fill:var(--ink-soft)" font-weight="700">또래 평균</text>
+          <text x="120" y="19" text-anchor="middle" font-size="11" font-weight="800" fill="#fff">30%</text>
+          <text x="2" y="100" font-size="11" style="fill:var(--ink-faint)">하위</text>
+          <text x="258" y="100" text-anchor="end" font-size="11" style="fill:var(--ink-faint)">상위</text>
+          <text x="140" y="108" text-anchor="middle" font-size="11" style="fill:var(--ink-soft)" font-weight="700">또래 평균</text>
         </svg>
         <div style="font-size:11px; color:var(--ink-soft); text-align:center;">또래 대비 <b style="color:var(--primary);">상위 30%</b>예요</div>
       </div>
@@ -837,10 +851,10 @@
           <line id="svg-line-agility" class="motion-line" x1="110" y1="88" x2="110" y2="88" stroke="var(--primary)" stroke-width="2"/>
           <circle id="svg-circle-agility" class="motion-line" cx="110" cy="37" r="0" fill="var(--primary)"/>
           <rect x="94" y="15" width="32" height="16" rx="4" fill="var(--primary)"/>
-          <text x="110" y="27" text-anchor="middle" font-size="9.5" font-weight="800" fill="#fff">35%</text>
-          <text x="2" y="100" font-size="9" style="fill:var(--ink-faint)">하위</text>
-          <text x="258" y="100" text-anchor="end" font-size="9" style="fill:var(--ink-faint)">상위</text>
-          <text x="140" y="108" text-anchor="middle" font-size="9" style="fill:var(--ink-soft)" font-weight="700">또래 평균</text>
+          <text x="110" y="27" text-anchor="middle" font-size="11" font-weight="800" fill="#fff">35%</text>
+          <text x="2" y="100" font-size="11" style="fill:var(--ink-faint)">하위</text>
+          <text x="258" y="100" text-anchor="end" font-size="11" style="fill:var(--ink-faint)">상위</text>
+          <text x="140" y="108" text-anchor="middle" font-size="11" style="fill:var(--ink-soft)" font-weight="700">또래 평균</text>
         </svg>
         <div style="font-size:11px; color:var(--ink-soft); text-align:center;">또래 대비 <b style="color:var(--primary);">상위 35%</b>예요</div>
       </div>
@@ -857,10 +871,10 @@
           <line id="svg-line-balance" class="motion-line" x1="170" y1="88" x2="170" y2="88" stroke="var(--primary)" stroke-width="2"/>
           <circle id="svg-circle-balance" class="motion-line" cx="170" cy="36" r="0" fill="var(--primary)"/>
           <rect x="154" y="14" width="32" height="16" rx="4" fill="var(--primary)"/>
-          <text x="170" y="26" text-anchor="middle" font-size="9.5" font-weight="800" fill="#fff">44%</text>
-          <text x="2" y="100" font-size="9" style="fill:var(--ink-faint)">하위</text>
-          <text x="258" y="100" text-anchor="end" font-size="9" style="fill:var(--ink-faint)">상위</text>
-          <text x="140" y="108" text-anchor="middle" font-size="9" style="fill:var(--ink-soft)" font-weight="700">또래 평균</text>
+          <text x="170" y="26" text-anchor="middle" font-size="11" font-weight="800" fill="#fff">44%</text>
+          <text x="2" y="100" font-size="11" style="fill:var(--ink-faint)">하위</text>
+          <text x="258" y="100" text-anchor="end" font-size="11" style="fill:var(--ink-faint)">상위</text>
+          <text x="140" y="108" text-anchor="middle" font-size="11" style="fill:var(--ink-soft)" font-weight="700">또래 평균</text>
         </svg>
         <div style="font-size:11px; color:var(--ink-soft); text-align:center;">또래 대비 <b style="color:var(--primary);">상위 44%</b>예요</div>
       </div>
@@ -901,9 +915,9 @@
       <div class="sheet-sub">KSPO 공공데이터 연동 누적 분석 데이터입니다.</div>
 
       <div style="display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; margin-bottom:14px; text-align:center;">
-        <div style="background:var(--surface); padding:10px 4px; border-radius:10px;"><div style="font-size:10.5px; color:var(--ink-soft);">총 체크인</div><div style="font-size:15px; font-weight:900; color:var(--ink);" id="modal-stat-checkin" class="dark-text-fix">0회</div></div>
-        <div style="background:var(--surface); padding:10px 4px; border-radius:10px;"><div style="font-size:10.5px; color:var(--ink-soft);">처방 이행률</div><div style="font-size:15px; font-weight:900; color:var(--primary);" id="modal-stat-rate">0%</div></div>
-        <div style="background:var(--surface); padding:10px 4px; border-radius:10px;"><div style="font-size:10.5px; color:var(--ink-soft);">평균 강도</div><div style="font-size:15px; font-weight:900; color:var(--ink);" id="modal-stat-rpe" class="dark-text-fix">-</div></div>
+        <div style="background:var(--surface); padding:10px 4px; border-radius:10px;"><div style="font-size:11px; color:var(--ink-soft);">총 체크인</div><div style="font-size:15px; font-weight:900; color:var(--ink);" id="modal-stat-checkin" class="dark-text-fix">0회</div></div>
+        <div style="background:var(--surface); padding:10px 4px; border-radius:10px;"><div style="font-size:11px; color:var(--ink-soft);">처방 이행률</div><div style="font-size:15px; font-weight:900; color:var(--primary);" id="modal-stat-rate">0%</div></div>
+        <div style="background:var(--surface); padding:10px 4px; border-radius:10px;"><div style="font-size:11px; color:var(--ink-soft);">평균 강도</div><div style="font-size:15px; font-weight:900; color:var(--ink);" id="modal-stat-rpe" class="dark-text-fix">-</div></div>
       </div>
 
       <div style="background:var(--bg); border:1px solid var(--line); border-radius:14px; padding:14px; margin-bottom:14px;">
@@ -1581,7 +1595,7 @@
     // 홈 탭 우측 상단 연속 배지 — 4주 시뮬레이션 중이 아닐 때는 체크인 즉시 반영되도록 갱신
     if (!is4WeekDone) {
       const streakBadgeEl = document.getElementById('ui-streak-badge');
-      if (streakBadgeEl) streakBadgeEl.textContent = `🔥 ${uniqueDaysCount}일째 연속`;
+      if (streakBadgeEl) streakBadgeEl.textContent = uniqueDaysCount > 0 ? `🔥 ${uniqueDaysCount}일째 연속` : '🔥 오늘 첫 기록 도전';
     }
     document.getElementById('modal-stat-checkin').textContent = `${uniqueDaysCount}회`;
     document.getElementById('modal-stat-rate').textContent = is4WeekDone ? `${p.fidelityRate}%` : (uniqueDaysCount > 0 ? "100%" : "0%");
@@ -2034,16 +2048,16 @@
       <div style="margin-bottom:14px; background:var(--surface); border-radius:12px; padding:12px 14px;">
         <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:10px;">
           <div style="display:flex; align-items:center; gap:6px;">
-            <span style="font-size:10.5px; font-weight:800; color:#fff; background:var(--primary); padding:2px 7px; border-radius:6px;">Target ${rank}</span>
+            <span style="font-size:11px; font-weight:800; color:#fff; background:var(--primary); padding:2px 7px; border-radius:6px;">Target ${rank}</span>
             <span style="font-size:13.5px; font-weight:800;">${e.emoji} ${e.name}</span>
           </div>
           <span onclick="toggleReason(${idx})" style="font-size:11px; font-weight:800; color:var(--primary); cursor:pointer;">산출 근거 ⓘ</span>
         </div>
 
         <div style="display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:6px; text-align:center;">
-          <div style="background:var(--bg); padding:6px; border-radius:8px;"><div style="font-size:10px; color:var(--ink-soft);">1차 현재</div><div style="font-size:13px; font-weight:800;">${fmt(e.current)}${e.unit}</div></div>
-          <div style="background:var(--bg); padding:6px; border-radius:8px;"><div style="font-size:10px; color:var(--primary);">2차 예상</div><div style="font-size:13px; font-weight:900; color:var(--primary);">${fmt(predVal)}${e.unit}</div></div>
-          <div style="background:var(--bg); padding:6px; border-radius:8px;"><div style="font-size:10px; color:var(--ink-soft);">2등급 목표</div><div style="font-size:13px; font-weight:800;">${fmt(e.target)}${e.unit}</div></div>
+          <div style="background:var(--bg); padding:6px; border-radius:8px;"><div style="font-size:11px; color:var(--ink-soft);">1차 현재</div><div style="font-size:13px; font-weight:800;">${fmt(e.current)}${e.unit}</div></div>
+          <div style="background:var(--bg); padding:6px; border-radius:8px;"><div style="font-size:11px; color:var(--primary);">2차 예상</div><div style="font-size:13px; font-weight:900; color:var(--primary);">${fmt(predVal)}${e.unit}</div></div>
+          <div style="background:var(--bg); padding:6px; border-radius:8px;"><div style="font-size:11px; color:var(--ink-soft);">2등급 목표</div><div style="font-size:13px; font-weight:800;">${fmt(e.target)}${e.unit}</div></div>
         </div>
 
         <div id="reason-box-${idx}" class="reason-box">
@@ -2146,11 +2160,12 @@
       predPoints.push(`${ptPred.x},${ptPred.y}`);
 
       const ptLabel = getCoordinates(i, 1.28);
+      ptLabel.y += (i === 1 || i === 4) ? -16 : 0;   // 좌우 위쪽 라벨이 오각형 꼭짓점과 겹치지 않게 위로 올림
       labelsHTML += `
-        <text x="${ptLabel.x}" y="${ptLabel.y}" text-anchor="middle" dominant-baseline="middle" font-size="10" font-weight="800" fill="var(--ink)">
+        <text x="${ptLabel.x}" y="${ptLabel.y}" text-anchor="middle" dominant-baseline="middle" font-size="11" font-weight="800" fill="var(--ink)">
           ${e.emoji} ${e.name}
         </text>
-        <text x="${ptLabel.x}" y="${ptLabel.y + 11}" text-anchor="middle" dominant-baseline="middle" font-size="9" font-weight="700" fill="var(--primary)">
+        <text x="${ptLabel.x}" y="${ptLabel.y + 11}" text-anchor="middle" dominant-baseline="middle" font-size="11" font-weight="700" fill="var(--primary)">
           ${fmt(e.current)}➔${fmt(predVal)}${e.unit}
         </text>`;
     });
@@ -2615,7 +2630,7 @@
       if (infoBtn){
         const m=(infoBtn.getAttribute('onclick')||'').match(/showToast\('([^']*)'\)/);
         const note=document.createElement('div'); note.id='dm-fid-note';
-        note.style.cssText='display:none;font-size:10.5px;font-weight:700;line-height:1.5;color:var(--ink-soft);background:var(--surface-2);border-radius:8px;padding:7px 9px;margin:2px 0 8px;';
+        note.style.cssText='display:none;font-size:11px;font-weight:700;line-height:1.5;color:var(--ink-soft);background:var(--surface-2);border-radius:8px;padding:7px 9px;margin:2px 0 8px;';
         note.textContent=(m?m[1]:'').replace(/^ⓘ\s*/,'');
         infoBtn.parentElement.insertAdjacentElement('afterend', note);
         infoBtn.removeAttribute('onclick');
@@ -2626,12 +2641,12 @@
     elements.forEach((e,i)=>{
       const b=$('fidelity-txt-'+e.key); if(!b||!b.previousElementSibling) return;
       b.previousElementSibling.innerHTML = `${e.emoji} ${e.name}` +
-        (i===0?' <span style="font-size:10px;color:var(--primary);font-weight:800;">(약점 케어 Target)</span>':'');
+        (i===0?' <span style="font-size:11px;color:var(--primary);font-weight:800;">(약점 케어 Target)</span>':'');
     });
     // 오늘의 루틴 = 요일별로 생성된 A/B/C 중 오늘 것
     setDay(todayIdx(), true);
     if (!is4WeekDone){
-      setT('ui-streak-badge','🔥 0회 연속');
+      setT('ui-streak-badge','🔥 오늘 첫 기록 도전');
       clearWeekStrip();
     }
     // resetAllUserData()가 dd-title을 '금요일'로 정적 세팅해두므로, 로그인 직후 실제 오늘 기준으로 즉시 바로잡는다
@@ -2703,10 +2718,10 @@
         `<line id="svg-line-${e.key}" class="motion-line" x1="${x}" y1="88" x2="${x}" y2="88" stroke="var(--primary)" stroke-width="2"/>`+
         `<circle id="svg-circle-${e.key}" class="motion-line" cx="${x}" cy="${y}" r="0" fill="var(--primary)"/>`+
         `<rect x="${Math.min(240,Math.max(2,x-20))}" y="${Math.max(0,y-24)}" width="40" height="16" rx="4" fill="${low?'#DC2626':'var(--primary)'}"/>`+
-        `<text x="${Math.min(262,Math.max(22,x))}" y="${Math.max(12,y-12)}" text-anchor="middle" font-size="9.5" font-weight="800" fill="#fff">${(low?'하':'상')+pos}%</text>`+
-        `<text x="2" y="100" font-size="9" style="fill:var(--ink-faint)">하위</text>`+
-        `<text x="258" y="100" text-anchor="end" font-size="9" style="fill:var(--ink-faint)">상위</text>`+
-        `<text x="140" y="108" text-anchor="middle" font-size="9" style="fill:var(--ink-soft)" font-weight="700">또래 중앙</text></svg>`+
+        `<text x="${Math.min(262,Math.max(22,x))}" y="${Math.max(12,y-12)}" text-anchor="middle" font-size="11" font-weight="800" fill="#fff">${(low?'하':'상')+pos}%</text>`+
+        `<text x="2" y="100" font-size="11" style="fill:var(--ink-faint)">하위</text>`+
+        `<text x="258" y="100" text-anchor="end" font-size="11" style="fill:var(--ink-faint)">상위</text>`+
+        `<text x="140" y="108" text-anchor="middle" font-size="11" style="fill:var(--ink-soft)" font-weight="700">또래 중앙</text></svg>`+
         `<div style="font-size:11px; color:var(--ink-soft); text-align:center;">또래 대비 <b style="color:${low?'#DC2626':'var(--primary)'};">${posTxt}</b>예요`+
         `${e.nPair?` · <span style="color:var(--ink-faint);">동일 성별·연령 기준</span>`:''}</div>`;
     });
@@ -2958,7 +2973,7 @@
         '<div id="dm-prob-state" style="margin-bottom:8px;"></div>'+
         '<div style="margin-bottom:8px;"><b>1. 내 처방 이행률</b><br><span style="color:var(--ink-soft);" id="reason-rate-text"></span></div>'+
         '<div style="margin-bottom:8px;"><b>2. 참고 기준</b><br><span style="color:var(--ink-soft);" id="reason-rpe-text"></span></div>'+
-        '<div id="dm-prob-note" style="font-size:10.5px;color:var(--ink-faint);padding-top:6px;border-top:1px dashed var(--line);"></div>';
+        '<div id="dm-prob-note" style="font-size:11px;color:var(--ink-faint);padding-top:6px;border-top:1px dashed var(--line);"></div>';
     }
     return {state:document.getElementById('dm-prob-state'), note:document.getElementById('dm-prob-note')};
   }
@@ -3004,7 +3019,7 @@
       const resp=used.filter(q=>q[0]==='rx'||q[0]==='own'||q[0]==='rest').length;
       const rpes4=used.filter(q=>(q[0]==='rx'||q[0]==='own')&&q[1]).map(q=>q[1]);
       const avgRpe4=rpes4.length?(rpes4.reduce((a,b)=>a+b,0)/rpes4.length).toFixed(1):null;
-      setH('modal-stat-checkin', `${resp}회<br><span style="font-size:10px;font-weight:700;color:var(--ink-soft);">(운동 ${ex} · 쉼 ${resp-ex})</span>`);
+      setH('modal-stat-checkin', `${resp}회<br><span style="font-size:11px;font-weight:700;color:var(--ink-soft);">(운동 ${ex} · 쉼 ${resp-ex})</span>`);
       setT('modal-stat-rate', `${r}%`);
       setT('modal-stat-rpe', avgRpe4?`RPE ${avgRpe4}`:'-');
       { const ss=document.querySelector('#modal-detail-stats .sheet-sub'); if(ss) ss.textContent='📌 4주 차 시점 기준 · KSPO 공공데이터 연동 누적 분석 데이터입니다.'; }
@@ -3013,7 +3028,7 @@
         : `• <b>4주 차 진행 중</b> — ${x.center} 체력인증센터 재측정 D-${Math.max(8*7-1-hs.today,0)}<br>• <b>2차 목표</b>: ${p.targetGrade}등급 달성`;   // 재측정은 8주 주기이므로 4주(HOME_WEEKS) 기준이 아니라 8주 기준 남은 일수로 계산
     } else {
       if (checkinHistory.length){ const nR=checkinHistory.filter(q=>q.type==='휴식').length, nE=checkinHistory.length-nR;
-        setH('modal-stat-checkin', `${checkinHistory.length}회<br><span style="font-size:10px;font-weight:700;color:var(--ink-soft);">(운동 ${nE} · 쉼 ${nR})</span>`); }
+        setH('modal-stat-checkin', `${checkinHistory.length}회<br><span style="font-size:11px;font-weight:700;color:var(--ink-soft);">(운동 ${nE} · 쉼 ${nR})</span>`); }
       { const ss=document.querySelector('#modal-detail-stats .sheet-sub'); if(ss) ss.textContent='KSPO 공공데이터 연동 누적 분석 데이터입니다.'; }
       if (mb && /유연성 자극이 최상/.test(mb.innerHTML)) {
         mb.innerHTML = mb.innerHTML.replace('현재 유연성 자극이 최상입니다.', `현재 ${elements[0].name} 자극이 최상입니다.`);
@@ -3134,7 +3149,7 @@
            ${id ? '국민체력100 공식 운동처방 영상입니다.<br>' : 'KSPO 공식 채널에서 이 운동을 검색합니다.<br>'}
            현재 보기 환경에서는 앱 안 재생이 제한되어 YouTube로 연결해요.</div>
          <a href="${url}" target="_blank" rel="noopener" style="text-decoration:none;background:#FF0033;color:#fff;font-weight:800;font-size:13px;padding:11px 22px;border-radius:10px;">▶ YouTube에서 영상 보기</a>
-         <div style="font-size:10px;color:var(--ink-faint);font-weight:700;word-break:break-all;">${url}</div>`;
+         <div style="font-size:11px;color:var(--ink-faint);font-weight:700;word-break:break-all;">${url}</div>`;
     }
     openModal('modal-video');
   };
@@ -3156,9 +3171,9 @@
       thisWeekDone = Math.min(weekGoal, weekDoneBeforeToday() + (checkinHistory.length && todayCkIsExercise() ? 1 : 0));
       const pct=Math.round(thisWeekDone/weekGoal*100);
       setT('ui-dday-title', `${x.center}센터 재측정 예약 D-${Math.max(daysLeft,0)} (4주 차)`);
-      setT('sim-text', `4주 전체 이행률 ${SIMPLE()}% 달성`);
+      setT('sim-text', `4주 차까지 이행률 ${SIMPLE()}% 달성 (8주 프로그램)`);
       setT('history-progress-val', `${thisWeekDone} / ${weekGoal}회 (${pct}% 달성)`);
-      setT('ui-streak-badge', `🔥 ${maxStreak(hs.log)}회 연속`);
+      { const ms=maxStreak(hs.log); setT('ui-streak-badge', ms > 0 ? `🔥 ${ms}회 연속` : '🔥 오늘 첫 기록 도전'); }
       setT('ui-week-progress-title', `${w+1}주 차 진행 중`);
       wk.forEach((r,i)=>{
         const e=$(DOW_ID[i]); if(!e) return;
@@ -3209,9 +3224,9 @@
       resetAllUserData(); is4WeekDone=false;
       clearWeekStrip();
       setT('ui-dday-title', `${x.center}센터 재측정 예약 D-56 (8주 주기)`);
-      setT('sim-text', '4주 전체 이행률 0% 달성');
+      setT('sim-text', '8주 전체 이행률 0% 달성');
       setT('ui-week-progress-title','1주 차 진행 중');
-      setT('ui-streak-badge','🔥 0회 연속');
+      setT('ui-streak-badge','🔥 오늘 첫 기록 도전');
       setT('history-progress-val', `0 / ${weekGoal}회 (0% 달성)`);
       try{ selectDayDetail(DAY_KO[contextTodayIdx()], document.getElementById('today-pip')?.closest('.d')); }catch(e){}
       showToast('🧪 1일 차 초기 상태로 리셋되었습니다');
@@ -3229,18 +3244,27 @@
     const bk=$('ui-bucket-nodes');
     if (bk){ bk.innerHTML=''; for(let i=0;i<weekGoal;i++) bk.innerHTML+=`<div class="node ${i<thisWeekDone?'filled':''}">✓</div>`; }
     setT('ui-setting-goal', goalLockedThisWeek ? `주 ${weekGoal}회 · 이번 주 변경완료` : `현재: 주 ${weekGoal}회`);
-    setT('sim-text', `4주 전체 이행률 ${overall}% 달성`);
+    setT('sim-text', is4WeekDone ? `4주 차까지 이행률 ${overall}% 달성 (8주 프로그램)` : `8주 전체 이행률 ${overall}% 달성`);
     VisualGraphModule.animateBar('sim-fill', overall);
     setT('history-progress-val', `${thisWeekDone} / ${weekGoal}회 (${weeklyPct}% 달성)`);
     VisualGraphModule.animateBar('history-progress-fill', weeklyPct);
     try{ checkOverallMilestoneNew(overall); }catch(e){}
     // 주간 목표(100%) 배너/폭죽은 기록탭으로 들어갈 때만 뜨도록 — triggerTabAnimations('tab-history')에서만 체크한다 (여기서는 체크하지 않음)
+    try{ updateEmptyHints(); }catch(e){}
   };
+
+  // 첫 로그인 빈 상태 안내: 이번 주 목표 칸 · 운동 강도 그래프가 비어 있을 때만 표시
+  function updateEmptyHints(){
+    const eh=$('ui-bucket-empty-hint'); if(eh) eh.style.display = thisWeekDone>0 ? 'none' : '';
+    const rh=$('ui-rpe-empty-hint');
+    if(rh){ const any=[...document.querySelectorAll('.rpe-lbl')].some(l=>!/\(-\)$/.test(l.textContent.trim())); rh.style.display = any ? 'none' : ''; }
+  }
 
   // ② 🎯 과녁을 유연성 고정 → 이 페르소나의 약점 축으로
   const _tta = window.triggerTabAnimations;
   window.triggerTabAnimations = function(id){
     _tta(id);
+    try{ updateEmptyHints(); }catch(e){}
     // v48 원본은 tab-home 진입 시 is4WeekDone이면 sim-fill을 '68%'로 하드코딩 덮어쓴다 — 정확한 값으로 재보정
     if (id==='tab-home' && is4WeekDone){
       VisualGraphModule.animateBar('sim-fill', SIMPLE());
@@ -3330,7 +3354,7 @@
     }
     return {tags, short, line, check};
   }
-  const tagHTML = (t,warn) => `<span style="display:inline-block;font-size:9.5px;font-weight:800;padding:2px 7px;border-radius:9px;margin:0 3px 3px 0;background:${warn?'#FEE2E2':'var(--surface-2)'};color:${warn?'#DC2626':'var(--ink-soft)'};">${t}</span>`;
+  const tagHTML = (t,warn) => `<span style="display:inline-block;font-size:11px;font-weight:800;padding:2px 7px;border-radius:9px;margin:0 3px 3px 0;background:${warn?'#FEE2E2':'var(--surface-2)'};color:${warn?'#DC2626':'var(--ink-soft)'};">${t}</span>`;
 
   // 페르소나 선택 화면 카드
   function renderPickerCards(){
@@ -3368,29 +3392,29 @@
     const simCard=document.getElementById('sim-4week-card'); if(simCard) simCard.style.display = DEMO ? '' : 'none';  // 일반 로그인에서는 심사위원용 4주차 완주 시뮬레이터 숨김
     vbtn.innerHTML=`<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
       <div><div style="font-size:12.5px;font-weight:900;color:var(--primary-dark);">📊 ${p.name}님 페르소나 시뮬레이션 검증 보기</div>
-      <div style="font-size:10.5px;color:${X().ck.churnWeek?'#DC2626':'var(--ink-soft)'};font-weight:800;margin-top:2px;">${traitOf(currentPersonaIdx).short}</div>
-      <div style="font-size:10px;color:var(--ink-faint);font-weight:700;margin-top:1px;">이행률 신뢰도 · 2,000회 시뮬레이션 · 루틴 생성 근거</div></div>
-      <span style="font-size:10px;font-weight:800;color:var(--primary);background:var(--surface);padding:3px 8px;border-radius:8px;white-space:nowrap;">심사용</span></div>`;
+      <div style="font-size:11px;color:${X().ck.churnWeek?'#DC2626':'var(--ink-soft)'};font-weight:800;margin-top:2px;">${traitOf(currentPersonaIdx).short}</div>
+      <div style="font-size:11px;color:var(--ink-faint);font-weight:700;margin-top:1px;">이행률 신뢰도 · 2,000회 시뮬레이션 · 루틴 생성 근거</div></div>
+      <span style="font-size:11px;font-weight:800;color:var(--primary);background:var(--surface);padding:3px 8px;border-radius:8px;white-space:nowrap;">심사용</span></div>`;
   }
 
   const COLS={rx:'var(--primary)',own:'#60A5FA',rest:'#9CA3AF',none:'#FCA5A5',off:'#E5E7EB',fut:'transparent'};
-  const card=(k,h)=>`<div style="border:1px solid var(--line);border-radius:12px;padding:11px 12px;margin-bottom:10px;background:var(--surface);"><div style="font-size:10.5px;font-weight:900;color:var(--primary);margin-bottom:6px;">${k}</div>${h}</div>`;
-  const note=h=>`<div style="font-size:10.5px;color:var(--ink-soft);font-weight:700;line-height:1.55;background:var(--surface-2);border-radius:8px;padding:7px 9px;margin-top:7px;">${h}</div>`;
-  const tbl=rows=>`<table style="width:100%;border-collapse:collapse;font-size:10.5px;">${rows.map((r,i)=>`<tr>${r.map((c,j)=>`<${i?'td':'th'} style="border:1px solid var(--line);padding:3px 6px;text-align:${j?'right':'left'};${i?'':'background:var(--surface-2);'}font-weight:${i?700:800};">${c}</${i?'td':'th'}>`).join('')}</tr>`).join('')}</table>`;
+  const card=(k,h)=>`<div style="border:1px solid var(--line);border-radius:12px;padding:11px 12px;margin-bottom:10px;background:var(--surface);"><div style="font-size:11px;font-weight:900;color:var(--primary);margin-bottom:6px;">${k}</div>${h}</div>`;
+  const note=h=>`<div style="font-size:11px;color:var(--ink-soft);font-weight:700;line-height:1.55;background:var(--surface-2);border-radius:8px;padding:7px 9px;margin-top:7px;">${h}</div>`;
+  const tbl=rows=>`<table style="width:100%;border-collapse:collapse;font-size:11px;">${rows.map((r,i)=>`<tr>${r.map((c,j)=>`<${i?'td':'th'} style="border:1px solid var(--line);padding:3px 6px;text-align:${j?'right':'left'};${i?'':'background:var(--surface-2);'}font-weight:${i?700:800};">${c}</${i?'td':'th'}>`).join('')}</tr>`).join('')}</table>`;
 
   function verifyHTML(i){
     const p=personas[i], x=EXT[i], c=x.ck, sm=x.sim, rm=x.rmeta, G=c.goal;
     const simple=Math.round(c.loRaw), W=+(c.hi-c.lo).toFixed(1);
     const vd = c.churnWeek ? ['이탈 · 판정 보류','#6B7280'] : c.lo>=70 ? ['등급 상승 확실','#059669'] : c.hi<70 ? ['등급 상승 미달','#DC2626'] : ['판정 불가 (범위가 판정선에 걸침)','#D97706'];
     const rg = (W<=10 && c.slots>=6) ? ['높음','#059669'] : (W<=20 ? ['보통','#D97706'] : ['낮음','#DC2626']);
-    const chip=(t,col)=>`<span style="display:inline-block;font-size:10px;font-weight:800;padding:2px 8px;border-radius:10px;background:${col}1A;color:${col};margin:0 4px 4px 0;">${t}</span>`;
+    const chip=(t,col)=>`<span style="display:inline-block;font-size:11px;font-weight:800;padding:2px 8px;border-radius:10px;background:${col}1A;color:${col};margin:0 4px 4px 0;">${t}</span>`;
     const L0=30, R0=100, P=v=>((Math.max(L0,Math.min(R0,v))-L0)/(R0-L0)*100).toFixed(1)+'%';
     const scale=(lo,hi,sp,big)=>`<div style="position:relative;height:${big?30:16}px;background:var(--surface-2);border-radius:7px;margin:${big?'10px 0 4px':'3px 0'};">
         <div style="position:absolute;top:0;bottom:0;left:${P(lo)};width:${((Math.min(R0,hi)-Math.max(L0,lo))/(R0-L0)*100).toFixed(1)}%;background:var(--primary);opacity:.28;border-radius:7px;"></div>
         <div style="position:absolute;top:-4px;bottom:-4px;left:${P(70)};width:2px;background:#DC2626;"></div>
         <div style="position:absolute;top:-3px;bottom:-3px;left:${P(sp)};width:3px;margin-left:-1px;background:var(--ink);border-radius:2px;"></div>
-        ${big?`<div style="position:absolute;left:${P(sp)};top:34px;transform:translateX(-50%);font-size:9.5px;font-weight:800;white-space:nowrap;">기록만 ${sp}%</div>
-               <div style="position:absolute;left:${P(70)};top:-17px;transform:translateX(-50%);font-size:9px;font-weight:800;color:#DC2626;white-space:nowrap;">판정선 70%</div>`:''}
+        ${big?`<div style="position:absolute;left:${P(sp)};top:34px;transform:translateX(-50%);font-size:11px;font-weight:800;white-space:nowrap;">기록만 ${sp}%</div>
+               <div style="position:absolute;left:${P(70)};top:-17px;transform:translateX(-50%);font-size:11px;font-weight:800;color:#DC2626;white-space:nowrap;">판정선 70%</div>`:''}
       </div>`;
 
     // 주별로 칸 분해 — 하한/상한을 정확히 재현
@@ -3415,19 +3439,19 @@
     let h='';
     h+=`<div class="sheet-title">📊 ${p.name} · 이행률 신뢰도 검증</div>
       <div class="sheet-sub">${x.ageGroup} ${x.sex} ${x.age}세 · ${p.grade}등급 · ${x.center}센터 · 약점 ${p.weakness}<br>
-      <span style="font-family:ui-monospace,monospace;font-size:9.5px;">${x.memberId}</span> · ${x.file.replace('KS_NFA_FTNESS_MESURE_MVN_PRSCRPTN_GNRLZ_INFO_','…_')} ${x.row.toLocaleString()}행<br><b style="color:var(--primary);">📌 이 화면은 8주 전체 기록 기준이에요 · 홈·리포트 화면은 4주 차 시점 기준</b></div>`;
+      <span style="font-family:ui-monospace,monospace;font-size:11px;">${x.memberId}</span> · ${x.file.replace('KS_NFA_FTNESS_MESURE_MVN_PRSCRPTN_GNRLZ_INFO_','…_')} ${x.row.toLocaleString()}행<br><b style="color:var(--primary);">📌 이 화면은 8주 전체 기록 기준이에요 · 홈·리포트 화면은 4주 차 시점 기준</b></div>`;
 
     // 0. 이 페르소나는
     const tr=traitOf(i);
     h+=`<div style="border-radius:14px;padding:12px 13px;margin-bottom:10px;background:${c.churnWeek?'#FEF2F2':'var(--surface-2)'};border:1px solid ${c.churnWeek?'#FCA5A5':'var(--line)'};">
-      <div style="font-size:10.5px;font-weight:900;color:${c.churnWeek?'#DC2626':'var(--ink-soft)'};margin-bottom:5px;">이 페르소나는</div>
+      <div style="font-size:11px;font-weight:900;color:${c.churnWeek?'#DC2626':'var(--ink-soft)'};margin-bottom:5px;">이 페르소나는</div>
       <div style="margin-bottom:5px;">${tr.tags.map(g=>tagHTML(g,/⚠/.test(g))).join('')}</div>
       <div style="font-size:11.5px;font-weight:700;line-height:1.6;color:var(--ink);">${tr.line}</div>
-      <div style="font-size:10.5px;font-weight:700;line-height:1.55;color:var(--ink-soft);margin-top:6px;padding-top:6px;border-top:1px dashed ${c.churnWeek?'#FCA5A5':'var(--line)'};"><b style="color:var(--ink);">👀 이 페르소나로 확인할 것</b> — ${tr.check}</div></div>`;
+      <div style="font-size:11px;font-weight:700;line-height:1.55;color:var(--ink-soft);margin-top:6px;padding-top:6px;border-top:1px dashed ${c.churnWeek?'#FCA5A5':'var(--line)'};"><b style="color:var(--ink);">👀 이 페르소나로 확인할 것</b> — ${tr.check}</div></div>`;
 
     // 1. 한눈에 결론
     h+=`<div style="border:2px solid var(--primary);border-radius:14px;padding:13px 14px;margin-bottom:10px;background:var(--surface);">
-      <div style="font-size:10.5px;font-weight:900;color:var(--primary);margin-bottom:6px;">한눈에 보는 결론</div>
+      <div style="font-size:11px;font-weight:900;color:var(--primary);margin-bottom:6px;">한눈에 보는 결론</div>
       <div style="display:flex;align-items:baseline;gap:6px;flex-wrap:wrap;">
         <span style="font-size:12px;font-weight:800;color:var(--ink-soft);">8주 전체 · 기록만 세면</span>
         <span style="font-size:24px;font-weight:900;">${simple}%</span>
@@ -3440,7 +3464,7 @@
 
     // 2. 왜 범위인가
     h+=card(`왜 숫자 하나가 아니라 범위인가 · 목표 ${cells.length}회를 한 칸씩`, cellBar+
-      `<div style="display:flex;gap:10px;flex-wrap:wrap;font-size:10px;font-weight:800;color:var(--ink-soft);">
+      `<div style="display:flex;gap:10px;flex-wrap:wrap;font-size:11px;font-weight:800;color:var(--ink-soft);">
         <span><b style="color:var(--primary)">■</b> 운동 기록 ${done}</span>
         <span><b style="color:#F59E0B">■</b> 기록 없음(모름) ${unk}</span>
         <span><b style="color:#9CA3AF">■</b> 쉼·미달 ${miss}</span>
@@ -3453,30 +3477,30 @@
 
     // 3. 8주 기록
     let g=`<div style="display:grid;grid-template-columns:20px repeat(7,1fr);gap:2.5px;align-items:center;"><div></div>`+
-      DAY_KO.map(d=>`<div style="font-size:8px;font-weight:800;color:var(--ink-faint);text-align:center;">${d}</div>`).join('');
+      DAY_KO.map(d=>`<div style="font-size:11px;font-weight:800;color:var(--ink-faint);text-align:center;">${d}</div>`).join('');
     for(let w=0;w<8;w++){ const cut=c.churnWeek&&(w+1)>=c.churnWeek;
-      g+=`<div style="font-size:8px;font-weight:800;color:${cut?'#DC2626':'var(--ink-faint)'};">${w+1}주</div>`;
+      g+=`<div style="font-size:11px;font-weight:800;color:${cut?'#DC2626':'var(--ink-faint)'};">${w+1}주</div>`;
       for(let d=0;d<7;d++){ const st=c.log[w*7+d][0];
         g+=`<div style="height:12px;border-radius:3px;background:${COLS[st]};${st==='fut'?'border:1px dashed var(--line);':''}${cut?'opacity:.3;':''}"></div>`; } }
-    g+=`</div><div style="display:flex;gap:7px;flex-wrap:wrap;margin-top:6px;font-size:9px;font-weight:800;color:var(--ink-soft);">`+
+    g+=`</div><div style="display:flex;gap:7px;flex-wrap:wrap;margin-top:6px;font-size:11px;font-weight:800;color:var(--ink-soft);">`+
       [['var(--primary)','처방'],['#60A5FA','개인'],['#9CA3AF','쉼'],['#FCA5A5','무응답'],['#D1D5DB','목표달성·알림없음']].map(([k,t])=>`<span><b style="color:${k}">■</b> ${t}</span>`).join('')+`</div>`;
     h+=card(`8주 체크인 기록 · 목표 주${G}회 · 매일 알림`, g);
 
     // 4. 방법 신뢰성
     const up=sm.certainUp, dn=sm.certainDown, na=+(100-sm.decidable).toFixed(1);
     h+=card('이 계산 방법은 믿을 만한가 · 같은 유형 가상 사용자 2,000명 시뮬레이션', `
-      <div style="font-size:10px;font-weight:700;color:var(--ink-soft);margin-bottom:8px;">※ 페르소나 본인 기록이 아니라, 같은 조건(목표 주${G}회·가정 이행률 ${sm.assumedAdherence}%)의 가상 사용자 2,000명 결과예요.</div>
+      <div style="font-size:11px;font-weight:700;color:var(--ink-soft);margin-bottom:8px;">※ 페르소나 본인 기록이 아니라, 같은 조건(목표 주${G}회·가정 이행률 ${sm.assumedAdherence}%)의 가상 사용자 2,000명 결과예요.</div>
       <div style="display:flex;gap:8px;margin-bottom:8px;">
         <div style="flex:1;background:#ECFDF5;border-radius:10px;padding:9px 10px;">
-          <div style="font-size:9.5px;font-weight:800;color:#059669;">진짜 이행률이 범위 안에</div>
+          <div style="font-size:11px;font-weight:800;color:#059669;">진짜 이행률이 범위 안에</div>
           <div style="font-size:21px;font-weight:900;color:#059669;">2,000 / 2,000</div>
-          <div style="font-size:9.5px;font-weight:700;color:var(--ink-soft);">포함률 100% · 한 번도 벗어나지 않음</div></div>
+          <div style="font-size:11px;font-weight:700;color:var(--ink-soft);">포함률 100% · 한 번도 벗어나지 않음</div></div>
         <div style="flex:1;background:var(--surface-2);border-radius:10px;padding:9px 10px;">
-          <div style="font-size:9.5px;font-weight:800;color:var(--ink-soft);">평균 범위 · 폭</div>
+          <div style="font-size:11px;font-weight:800;color:var(--ink-soft);">평균 범위 · 폭</div>
           <div style="font-size:21px;font-weight:900;">${sm.rangeMean[0]}~${sm.rangeMean[1]}%</div>
-          <div style="font-size:9.5px;font-weight:700;color:var(--ink-soft);">평균 폭 ${sm.widthMean}%p · 이탈률 ${sm.churnRate}%</div></div></div>
-      <div style="font-size:10.5px;font-weight:800;margin-bottom:4px;">등급 상승을 판정할 수 있었던 비율</div>
-      <div style="display:flex;height:22px;border-radius:7px;overflow:hidden;font-size:9.5px;font-weight:800;color:#fff;">
+          <div style="font-size:11px;font-weight:700;color:var(--ink-soft);">평균 폭 ${sm.widthMean}%p · 이탈률 ${sm.churnRate}%</div></div></div>
+      <div style="font-size:11px;font-weight:800;margin-bottom:4px;">등급 상승을 판정할 수 있었던 비율</div>
+      <div style="display:flex;height:22px;border-radius:7px;overflow:hidden;font-size:11px;font-weight:800;color:#fff;">
         <div style="width:${up}%;background:#059669;display:flex;align-items:center;justify-content:center;">${up>=9?'상승 '+up+'%':''}</div>
         <div style="width:${dn}%;background:#DC2626;display:flex;align-items:center;justify-content:center;">${dn>=9?'미달 '+dn+'%':''}</div>
         <div style="width:${na}%;background:repeating-linear-gradient(45deg,#9CA3AF 0 4px,#D1D5DB 4px 8px);display:flex;align-items:center;justify-content:center;color:var(--ink);">${na>=12?'판정 불가 '+na+'%':''}</div></div>`+
@@ -3485,27 +3509,27 @@
     // 5. 4명 비교
     h+=card('4명 비교 · 8주 전체 기록 대비 실제 범위', personas.map((q,j)=>{ const cc=EXT[j].ck, sp=Math.round(cc.loRaw);
       return `<div style="margin-bottom:7px;${j===i?'':'opacity:.72;'}">
-        <div style="display:flex;justify-content:space-between;font-size:10.5px;font-weight:800;">
+        <div style="display:flex;justify-content:space-between;font-size:11px;font-weight:800;">
           <span>${j===i?'▶ ':''}P${j+1} ${q.name} <span style="color:var(--ink-faint);font-weight:700;">${EXT[j].ageGroup} ${q.grade}등급${cc.churnWeek?' · 이탈':''}</span></span>
           <span>기록만 ${sp}% → <b style="color:var(--primary);">${cc.lo}~${cc.hi}%</b></span></div>${scale(cc.lo,cc.hi,sp,false)}</div>`; }).join('')+
-      `<div style="font-size:9.5px;font-weight:800;color:var(--ink-soft);">검은 선 = 8주 전체를 그대로 센 값 · 파란 띠 = 신뢰 범위 · <span style="color:#DC2626;">빨간 선 = 판정선 70%</span></div>`+
+      `<div style="font-size:11px;font-weight:800;color:var(--ink-soft);">검은 선 = 8주 전체를 그대로 센 값 · 파란 띠 = 신뢰 범위 · <span style="color:#DC2626;">빨간 선 = 판정선 70%</span></div>`+
       note(`박건강은 8주 전체를 그대로 세면 가장 낮아 보이지만(52%), 떠난 기간을 빼면 활동 기간 동안은 잘 지킨 사람입니다. <b>단순 이행률만으로는 '안 지킨 사람'과 '지키다 떠난 사람'을 구분할 수 없습니다.</b>`));
 
     // 6. 루틴 근거
-    const df=Object.entries(rm.deficit).map(([k,v])=>`<div style="display:flex;align-items:center;gap:6px;margin-bottom:3px;font-size:10.5px;font-weight:700;"><span style="width:84px;">${k}</span><div style="flex:1;height:8px;background:var(--surface-2);border-radius:4px;overflow:hidden;"><div style="width:${Math.round(v*100)}%;height:100%;background:${v>=0.4?'#DC2626':v>=0.15?'#F59E0B':'var(--ink-faint)'};"></div></div><span style="width:30px;text-align:right;">${v.toFixed(2)}</span></div>`).join('');
+    const df=Object.entries(rm.deficit).map(([k,v])=>`<div style="display:flex;align-items:center;gap:6px;margin-bottom:3px;font-size:11px;font-weight:700;"><span style="width:84px;">${k}</span><div style="flex:1;height:8px;background:var(--surface-2);border-radius:4px;overflow:hidden;"><div style="width:${Math.round(v*100)}%;height:100%;background:${v>=0.4?'#DC2626':v>=0.15?'#F59E0B':'var(--ink-faint)'};"></div></div><span style="width:30px;text-align:right;">${v.toFixed(2)}</span></div>`).join('');
     const sf=rm.safety, flags=[];
     if(sf.highBP) flags.push(`혈압 ${sf.sbp}/${sf.dbp} → 고강도 감점 · 근력 운동 호흡 안내`);
     if(sf.heavy)  flags.push(`BMI ${sf.bmi} → 고충격 종목 감점`);
     if(x.ageGroup==='어르신') flags.push('어르신 → 점프·달리기 제외, 세트·유산소 시간 하향');
     h+=card('오늘의 루틴은 어떻게 만들어지나', `
-      <div style="font-size:10.5px;font-weight:700;line-height:1.6;color:var(--ink-soft);margin-bottom:6px;">${rm.themes.map(t=>`<b>${t.id}</b> ${t.label}`).join(' · ')}<br>
+      <div style="font-size:11px;font-weight:700;line-height:1.6;color:var(--ink-soft);margin-bottom:6px;">${rm.themes.map(t=>`<b>${t.id}</b> ${t.label}`).join(' · ')}<br>
       KSPO 공식 운동 라이브러리(${x.ageGroup} ${rm.libSize}개)에서 요일마다 새로 생성 · 한 주 ${rm.weekUnique}종목 · 최근 2일과 겹치지 않게</div>
-      <div style="font-size:10.5px;font-weight:800;margin-bottom:4px;">약점 결핍도</div>${df}`+
-      (flags.length?`<div style="font-size:10.5px;font-weight:700;line-height:1.6;color:var(--ink-soft);margin-top:6px;">${flags.map(f=>'• '+f).join('<br>')}</div>`:'')+
+      <div style="font-size:11px;font-weight:800;margin-bottom:4px;">약점 결핍도</div>${df}`+
+      (flags.length?`<div style="font-size:11px;font-weight:700;line-height:1.6;color:var(--ink-soft);margin-top:6px;">${flags.map(f=>'• '+f).join('<br>')}</div>`:'')+
       `<div style="margin-top:7px;">`+tbl([['본운동 중 약점 종목','비율'],['KSPO 처방 원문',`${rm.hitOrig}%`],['핏가이드 A (약점 집중)',`<b style="color:var(--primary);">${rm.hitByOpt.A}%</b>`]])+`</div>`);
 
     // 7. 방법 · 가정
-    h+=card('검증 방법과 가정', `<div style="font-size:10.5px;font-weight:700;line-height:1.7;color:var(--ink-soft);">
+    h+=card('검증 방법과 가정', `<div style="font-size:11px;font-weight:700;line-height:1.7;color:var(--ink-soft);">
       <b style="color:var(--ink);">방법</b> — 가상 사용자의 진짜 이행률(${sm.assumedAdherence}%)을 정해두고 8주 기록을 만든 뒤, 운동한 날 5%·쉰 날 30%를 일부러 누락시키고 중간 이탈을 넣어 망가뜨립니다. 정답을 가린 채 기록만으로 범위를 계산하고 정답과 비교하기를 2,000회 반복했습니다.<br>
       <b style="color:var(--ink);">증명하는 것</b> — 계산 방법이 논리적으로 작동한다<br>
       <b style="color:var(--ink);">증명하지 않는 것</b> — 이 앱의 실제 이행률<br>
@@ -3555,21 +3579,21 @@
       return ka-kb || (A.sdCd||'').localeCompare(B.sdCd||'') || A.nm.localeCompare(B.nm,'ko');
     });
   }
-  const btn=(on,ic,t,dis)=>`<button type="button" onclick="${on}" ${dis?'disabled':''} style="flex:1;border:1px solid var(--line);background:var(--surface);border-radius:8px;padding:6px 0;font-size:10.5px;font-weight:800;color:${dis?'var(--ink-faint)':'var(--ink)'};cursor:${dis?'default':'pointer'};font-family:inherit;${dis?'opacity:.45;':''}">${ic} ${t}</button>`;
+  const btn=(on,ic,t,dis)=>`<button type="button" onclick="${on}" ${dis?'disabled':''} style="flex:1;border:1px solid var(--line);background:var(--surface);border-radius:8px;padding:6px 0;font-size:11px;font-weight:800;color:${dis?'var(--ink-faint)':'var(--ink)'};cursor:${dis?'default':'pointer'};font-family:inherit;${dis?'opacity:.45;':''}">${ic} ${t}</button>`;
   window.renderCenterList = function(list){
     const L=$('center-list'), E=$('center-empty');
     if(!list.length){ L.style.display='none'; E.style.display='block'; return; }
     E.style.display='none'; L.style.display='block';
     const me=byCd(CUR)||{};
-    L.innerHTML = `<div style="font-size:10.5px;color:var(--ink-faint);font-weight:700;margin:0 2px 6px;">전국 ${CENTERS.length}곳 중 ${list.length}곳 · ${me.sd?`📍 <b>${me.sd}${me.sgg?' '+me.sgg:''}</b> 기준`:'지역순'} · KSPO 공식 센터 정보</div>` +
+    L.innerHTML = `<div style="font-size:11px;color:var(--ink-faint);font-weight:700;margin:0 2px 6px;">전국 ${CENTERS.length}곳 중 ${list.length}곳 · ${me.sd?`📍 <b>${me.sd}${me.sgg?' '+me.sgg:''}</b> 기준`:'지역순'} · KSPO 공식 센터 정보</div>` +
       sorted(list).map(n=>{ const c=byCd(n.cd); if(!c) return '';
         const mine=c.cd===CUR;
         return `<div class="select-card" onclick="saveNewCenter('${c.cd}')" style="${mine?'border-color:var(--primary);background:var(--primary-soft);':''}">
-          <div class="s-title">${LABEL(c)} <span style="font-size:10px;font-weight:800;color:var(--primary);">· ${c.sd}${c.sgg?' '+c.sgg:''}</span>${mine?' <span style="font-size:10px;font-weight:800;color:#fff;background:var(--primary);padding:1px 6px;border-radius:6px;">내 센터</span>':''}</div>
+          <div class="s-title">${LABEL(c)} <span style="font-size:11px;font-weight:800;color:var(--primary);">· ${c.sd}${c.sgg?' '+c.sgg:''}</span>${mine?' <span style="font-size:11px;font-weight:800;color:#fff;background:var(--primary);padding:1px 6px;border-radius:6px;">내 센터</span>':''}</div>
           <div class="s-desc">${c.addr}${c.addr2?' '+c.addr2:''}</div>
           <div style="display:flex;gap:5px;margin-top:7px;">`+
             btn(`openCenterPage(event,'${c.cd}')`,'🌐','센터 상세')+
-            (c.tel?`<a href="tel:${c.tel}" onclick="event.stopPropagation()" style="flex:1;text-decoration:none;border:1px solid var(--line);background:var(--surface);border-radius:8px;padding:6px 0;font-size:10.5px;font-weight:800;color:var(--ink);text-align:center;">📞 전화</a>`:btn('','📞','전화',true))+
+            (c.tel?`<a href="tel:${c.tel}" onclick="event.stopPropagation()" style="flex:1;text-decoration:none;border:1px solid var(--line);background:var(--surface);border-radius:8px;padding:6px 0;font-size:11px;font-weight:800;color:var(--ink);text-align:center;">📞 전화</a>`:btn('','📞','전화',true))+
             btn(`openCenterMap(event,'${c.cd}')`,'🗺','지도')+
             (c.hp?btn(`openCenterHome(event,'${c.cd}')`,'🏠','운영기관',false):'')+
           `</div></div>`; }).join('');
@@ -3815,7 +3839,15 @@
     })
     .catch(err => {
       console.error('[핏가이드] 데이터 로드 실패', err);
-      alert('데이터를 불러오지 못했어요. 잠시 후 새로고침해주세요.');
+      // 팝업(alert) 대신 화면 안에 안내 + 다시 시도 버튼
+      const box = document.createElement('div');
+      box.id = 'fg-load-error';
+      box.style.cssText = 'position:fixed;inset:0;z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:24px;background:var(--bg,#fff);text-align:center;font-family:inherit;';
+      box.innerHTML = '<div style="font-size:30px;">📡</div>' +
+        '<div style="font-size:16px;font-weight:800;color:var(--ink,#10182B);">데이터를 불러오지 못했어요</div>' +
+        '<div style="font-size:13px;font-weight:600;color:var(--ink-soft,#65708A);line-height:1.5;">인터넷 연결을 확인한 뒤 다시 시도해주세요.</div>' +
+        '<button type="button" onclick="location.reload()" style="border:none;background:var(--primary,#1657D6);color:#fff;font-weight:800;font-size:14px;padding:12px 22px;border-radius:12px;cursor:pointer;">다시 시도</button>';
+      document.body.appendChild(box);
     });
 })();
 </script>
